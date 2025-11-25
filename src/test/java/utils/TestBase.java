@@ -8,6 +8,7 @@ import java.util.Iterator;
 import java.util.Properties;
 import java.util.Set;
 
+import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
@@ -36,12 +37,14 @@ public class TestBase {
 		{
 			if(browser.equalsIgnoreCase("chrome"))
 			{
-		System.setProperty("webdriver.chrome.driver",System.getProperty("user.dir")+"//src//test//resources//chromedriver");
-		driver = new ChromeDriver();// driver gets the life
+		//System.setProperty("webdriver.chrome.driver",System.getProperty("user.dir")+"//src//test//resources//chromedriver");
+				WebDriverManager.chromedriver().setup();
+				driver = new ChromeDriver();// driver gets the life
 			}
 			if(browser.equalsIgnoreCase("firefox"))
 			{
-				System.setProperty("webdriver.gecko.driver","//Users//rahulshetty//Downloads//geckodriver 5");
+				//System.setProperty("webdriver.gecko.driver","//Users//rahulshetty//Downloads//geckodriver 5");
+				WebDriverManager.firefoxdriver().setup();
 				driver = new FirefoxDriver();
 			}
 			driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
