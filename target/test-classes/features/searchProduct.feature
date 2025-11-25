@@ -1,6 +1,6 @@
 Feature: Search and Place the order for Products
 @OffersPage
-Scenario Outline: Search Experience for product search in both home and Offers page
+Scenario Outline: Search Experience for product search in both home and Offers page compare products
 
 Given User is on GreenCart Landing page
 When user searched with Shortname <Name> and extracted actual name of product
